@@ -1,4 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
+import { EmployeeRole } from '../../../../common/enum/employee-role.enum';
 
 export class TokenResponse {
   @ApiProperty()
@@ -12,6 +13,9 @@ export class TokenResponse {
 
   @ApiProperty({ example: 900, description: 'Access token lifetime in seconds' })
   expiresIn: number;
+
+  @ApiProperty({ enum: EmployeeRole })
+  role: EmployeeRole;
 
   @ApiProperty()
   mustChangePassword: boolean;

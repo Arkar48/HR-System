@@ -48,7 +48,11 @@ export class AuthService {
       throw new UnauthorizedException('Invalid email or password');
     }
 
-    return this.issueTokens(employee.id, employee.email, employee.mustChangePassword);
+    return this.issueTokens(
+      employee.id,
+      employee.email,
+      employee.mustChangePassword,
+    );
   }
 
   async refresh(dto: RefreshTokenDto): Promise<TokenResponse> {
@@ -75,7 +79,11 @@ export class AuthService {
       throw new UnauthorizedException('Invalid refresh token');
     }
 
-    return this.issueTokens(employee.id, employee.email, employee.mustChangePassword);
+    return this.issueTokens(
+      employee.id,
+      employee.email,
+      employee.mustChangePassword,
+    );
   }
 
   async changePassword(user: AuthUser, dto: ChangePasswordDto): Promise<MessageResponse> {
@@ -185,6 +193,7 @@ export class AuthService {
       refreshToken,
       tokenType: 'Bearer',
       expiresIn: this.expiresToSeconds(accessExpires),
+      role: employee.role,
       mustChangePassword,
     };
   }

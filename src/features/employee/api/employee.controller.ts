@@ -62,12 +62,12 @@ const employeeFormProperties = {
 
 @ApiTags('Employees')
 @ApiBearerAuth()
+@Roles(EmployeeRole.HR)
 @Controller('employees')
 export class EmployeeController {
   constructor(private readonly employeeService: EmployeeService) {}
 
   @Post()
-  @Roles(EmployeeRole.HR, EmployeeRole.MANAGER)
   @ApiOperation({ summary: 'Create employee (multipart form, optional files)' })
   @ApiConsumes('multipart/form-data')
   @ApiBody({
@@ -106,7 +106,6 @@ export class EmployeeController {
   }
 
   @Put(':id')
-  @Roles(EmployeeRole.HR, EmployeeRole.MANAGER)
   @ApiOperation({ summary: 'Update employee (multipart form, optional files)' })
   @ApiConsumes('multipart/form-data')
   @ApiBody({
@@ -129,7 +128,6 @@ export class EmployeeController {
   }
 
   @Delete(':id')
-  @Roles(EmployeeRole.HR, EmployeeRole.MANAGER)
   @ApiOperation({ summary: 'Delete employee' })
   @ApiEmptyDataResponse()
   @ApiNotFoundResponse()
