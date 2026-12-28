@@ -25,9 +25,13 @@ services:
     restart: unless-stopped
     ports:
       - '3000:3000'
+    env_file:
+      - .env
     environment:
       PORT: 3000
       DATABASE_URL: postgresql://hr_system:hr_system@postgres:5432/hr_system?schema=public
+    volumes:
+      - ./attachment:/app/attachment
     depends_on:
       postgres:
         condition: service_healthy

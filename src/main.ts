@@ -2,8 +2,10 @@ import { ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+import { ensureAttachmentFolders } from './config/file-storage';
 
 async function bootstrap() {
+  ensureAttachmentFolders();
   const app = await NestFactory.create(AppModule);
 
   app.useGlobalPipes(
@@ -18,6 +20,7 @@ async function bootstrap() {
     .setTitle('HR System')
     .setDescription('HR System API description')
     .setVersion('1.0')
+    .addBearerAuth()
     .build();
 
   const document = SwaggerModule.createDocument(app, config);
